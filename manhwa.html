@@ -1,0 +1,2153 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zinnia Manhwa</title>
+  <style>
+    body {
+      overflow-x: hidden;
+      margin: 0;
+      font-family: 'Orbitron', sans-serif; /* Futuristic font */
+      background: radial-gradient(circle at top left, #0d0d0f, #1a1a2e);
+      color: #eee;
+    }
+
+    /* Navbar with glassmorphism + neon */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 30px;
+      background: rgba(20, 20, 30, 0.35);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,255,255,0.2);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      overflow-x: visible;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      height:auto;
+      
+    }
+
+   .logo img {
+  height: 80px;
+  
+}
+.logo {
+  flex: 0 0 auto;
+}
+
+.buttons {
+  flex: 0 0 auto;
+}
+
+    .menu {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      align-items: center;
+      flex-wrap: nowrap;
+      position: relative;
+    }
+
+    .menu a {
+      margin: 0;
+      padding: 8px 12px;
+      text-decoration: none;
+      color: #eee;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s, text-shadow 0.3s, background-color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: rgba(0, 255, 255, 0.06);
+      flex: 0 0 auto;
+    }
+
+    .menu a:hover {
+      color: #00f0ff;
+      text-shadow: 0 0 8px #00f0ff;
+      background: rgba(0, 255, 255, 0.16);
+      border-color: rgba(0,255,255,0.4);
+    }
+
+    /* Neon buttons */
+    .buttons button {
+      margin-left: 10px;
+      padding: 8px 18px;
+      border: 2px solid #00f0ff;
+      background: rgba(0,255,255,0.1);
+      color: #00f0ff;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 25px;
+      font-weight: bold;
+      backdrop-filter: blur(6px);
+      text-shadow: 0 0 6px #00f0ff;
+       flex: 1;              /* ✅ button ၂ခုတူအောင် */
+  min-width: 150px;     /* optional */
+  text-align: center;
+    }
+    .buttons button:hover {
+      background: #00f0ff;
+      color: #0d0d0f;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    /* Search Styles */
+    .search-container {
+      position: relative;
+      z-index: 10000;
+      overflow: visible;
+    }
+
+    .search-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #00f0ff;
+      background: rgba(0,255,255,0.1);
+      color: #00f0ff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s, border-color 0.3s;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.65);
+    }
+
+    .search-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.85);
+      border-color: rgba(0, 255, 255, 0.9);
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .search-popover {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(500px, calc(100vw - 32px));
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 255, 255, 0.95);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.9);
+      padding: 22px;
+      border-radius: 16px;
+      display: none;
+      visibility: hidden;
+      opacity: 0;
+      z-index: 10010;
+      min-width: 320px;
+      max-width: calc(100vw - 24px);
+      margin-bottom: 0;
+      overflow: visible;
+      pointer-events: auto;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .search-popover::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.9), rgba(0, 255, 255, 0.9));
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.55));
+    }
+
+    .search-popover input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(194, 88, 255, 0.55);
+      background: rgba(30, 0, 60, 0.7);
+      color: #fff;
+      border-radius: 999px;
+      outline: none;
+      font-family: inherit;
+      box-shadow: inset 0 0 12px rgba(120, 40, 220, 0.25);
+    }
+
+    .search-popover input:focus {
+      border-color: rgba(0,255,255,0.8);
+      box-shadow: 0 0 10px rgba(0,255,255,0.5), inset 0 0 5px rgba(0,255,255,0.2);
+    }
+
+    .search-popover.show {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      border-color: #00ffff;
+      box-shadow: 0 0 48px rgba(0, 255, 255, 0.95);
+      background: rgba(5, 10, 25, 0.98);
+      pointer-events: auto;
+    }
+
+    .search-field {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+
+    .search-field input {
+      flex: 1;
+      border-radius: 999px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.25);
+    }
+
+    .search-field button {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #00f0ff, #00c8ff);
+      color: #0d0d0f;
+      padding: 0 20px;
+      min-width: 90px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.55);
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .search-field button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(0, 255, 255, 0.8);
+    }
+
+    .search-results {
+      margin-top: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .search-result {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0,255,255,0.1);
+      border: 1px solid rgba(0,255,255,0.25);
+      color: #cce7ff;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+      text-shadow: 0 0 5px rgba(0,255,255,0.2);
+    }
+
+    .search-result:hover {
+      background: rgba(0,255,255,0.16);
+      box-shadow: 0 0 15px rgba(0,255,255,0.45);
+    }
+
+    .search-result strong {
+      display: block;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .search-no-results {
+      color: #00F0ff;
+      font-size: 14px;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card.match {
+      box-shadow: 0 0 32px rgba(0,255,255,0.75);
+      transform: translateY(-2px);
+    }
+
+    .search-glow {
+      box-shadow: 0 0 30px rgba(0,255,255,0.8) !important;
+      border: 1px solid rgba(0,255,255,0.5) !important;
+    }
+
+    /* Cards with cyberpunk glassmorphism */
+    
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,255,255,0.6);
+    }
+
+    .card-link {
+      display: block;
+      flex: 1 1 auto;
+    }
+
+    .card a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card-content h3 {
+      color: #00f0ff;
+      text-shadow: 0 0 6px #00f0ff;
+    }
+    /* Slider */
+    .slider {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .slide img:hover {
+      transform: scale(1.03);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* Dots */
+    .dots {
+      text-align: center;
+    }
+
+    .dot {
+      height: 10px;
+      width: 10px;
+      margin: 5px;
+      background: gray;
+      display: inline-block;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #2b7cff;
+    }
+    .slides {
+  cursor: grab;
+}
+.slides:active {
+  cursor: grabbing;
+}
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+ .card {
+  border: 1px solid #00f0ff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 12px #00f0ff;
+  width: 200px;       /* box အကျယ် */
+  
+}
+
+.card img {
+  width: 200px;          /* box အကျယ်အပြည့် */
+  height:  289px;        /* fixed height တူညီ */
+  object-fit: auto;
+}
+
+
+
+
+
+
+    .card-content {
+      padding: 10px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 0 10px 12px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: #cfffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      line-height: 1.1;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.1);
+      text-align: center;
+    }
+
+    .card-btn:hover,
+    .card-btn:focus-visible,
+    .card-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.6);
+      background: rgba(0, 240, 255, 0.18);
+      border-color: rgba(0, 240, 255, 0.95);
+      color: #ffffff;
+    }
+
+    .card-read-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-read-btn:hover,
+    .card-read-btn:focus-visible,
+    .card-read-btn:active {
+      background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+
+    .card-save-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-save-btn:hover,
+    .card-save-btn:focus-visible,
+    .card-save-btn:active {
+     background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 30px auto 40px;
+      max-width: 720px;
+      padding: 0 20px;
+    }
+
+    .page-item {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 46px;
+      height: 46px;
+      background: rgba(9, 53, 120, 0.25);
+      border: 1px solid rgba(71, 159, 255, 0.45);
+      color: #cce7ff;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+
+    .page-item:hover {
+      background: rgba(13, 89, 191, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .page-item.active {
+      background: #0d71ff;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(13, 113, 255, 0.35);
+      border-color: transparent;
+    }
+
+    .page-item.arrow {
+      width: auto;
+      padding: 0 16px;
+    }
+
+    .page-item.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    /* Modal Styles */
+.modal {
+  display: none; /* default hidden */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: rgba(5, 15, 40, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,255,255,0.35);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+  padding: 24px;
+  border-radius: 18px;
+  width: 320px;
+  max-width: 92%;
+  color: #eee;
+  position: relative;
+}
+
+.modal-content h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  text-align: center;
+  color: #c4f7ff;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.modal-content label {
+  width: 100%;
+  font-size: 14px;
+  color: #c4f7ff;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,255,255,0.35);
+  background: rgba(0, 20, 40, 0.9);
+  color: #fff;
+  outline: none;
+  box-shadow: inset 0 0 12px rgba(0,255,255,0.08);
+}
+
+.modal-content input:focus {
+  border-color: rgba(0,255,255,0.75);
+  box-shadow: 0 0 25px rgba(0,255,255,0.18);
+}
+
+.modal-content button[type="submit"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 2px solid #00f0ff;
+  background: linear-gradient(135deg, rgba(0,255,255,0.12), rgba(0,255,255,0.25));
+  color: #0d0d0f;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.modal-content button[type="submit"]:hover {
+  background: #00f0ff;
+  box-shadow: 0 0 18px rgba(0,255,255,0.35);
+  transform: translateY(-1px);
+}
+
+.modal-content form br {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #00f0ff;
+}
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: #00f0ff;
+  cursor: pointer;
+}
+.menu-search {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* menu links နဲ့ search button ကြားအကွာ */
+}
+body {
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+.card-stats {
+  margin-bottom: 20px;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(0,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.25);
+  box-shadow: 0 0 15px rgba(0,255,255,0.25);
+}
+
+.eye-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #00f0ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px #00f0ff);
+}
+
+.views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #00f0ff;
+}
+
+.rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.stars span {
+  cursor: pointer;
+  font-size: 16px;
+  color: rgba(0,255,255,0.3);
+  transition: 0.2s;
+}
+
+.stars span.active,
+.stars span:hover {
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+#ratingValue {
+  color: #00f0ff;
+  font-weight: bold;
+}
+.rating-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(0, 255, 255, 0.12);
+  border: 1px solid #00f0ff;
+  color: #00f0ff;
+
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px #00f0ff;
+
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+
+  /* 🔥 FIX for mobile */
+  width: fit-content;
+  max-width: 85%;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.rating-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .body{
+    overflow-x: hidden;
+  }
+  .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 15px 10px 15px 0;
+  /* glass effect */
+  background: rgba(20, 20, 30, 0.35);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+
+  border-bottom: 1px solid rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.25);
+
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+
+  height: auto;
+}
+
+  /* Logo */
+  .logo {
+    order: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 70px;
+    margin-right: auto;
+  }
+
+  /* Toggle Button */
+ .menu-toggle {
+  width: 35px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-left: auto;
+  order: 3;
+   margin-left: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #00f0ff;   /* cyber cyan */
+  border-radius: 5px;
+  box-shadow: 0 0 8px #00f0ff, 0 0 15px rgba(0,255,255,0.6);
+  transition: 0.3s;
+}
+
+/* hover glow effect */
+.menu-toggle:hover span {
+  box-shadow: 0 0 12px #00f0ff, 0 0 25px #00f0ff;
+}
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 1999;
+}
+
+.backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+  /* MENU */
+  .menu {
+    position: fixed;
+    top: 0;
+    right: auto;
+    left: 0;
+    width: 50%;              /* 📱 default (portrait) = almost full */
+    max-width: 320px;        /* ❗ မကြီးလွန်းအောင် limit */
+    height: 100vh;
+     gap: 30px;   
+    background: rgba(10,10,20,0.98);
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+     transform: translateX(-100%);   /* 🔴 အပြင်ဘက်မှာထား */
+    transition: transform 0.3s ease;
+    z-index: 2000;
+      transition: transform 0.55s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    visibility: hidden;
+  pointer-events: none;
+  }
+
+.menu.show {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.menu a {
+  width: 100%;
+  text-align: center;
+  padding: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.menu a:hover {
+  color: rgb(67, 57, 214);
+}
+/* ✖ button */
+.close-btn {
+  position: absolute;
+  top: 15px;        /* အပေါ်နည်းနည်းထား */
+  left: 50%;        /* 👈 အလယ်ရောက်အောင် */
+  transform: translateX(-50%);
+
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  color: orange;
+  transform: scale(1.2);
+}
+  /* Buttons */
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    order: 4;
+  }
+
+  .buttons button {
+    flex: 1 1 140px;
+    min-width: 140px;
+    padding: 8px 14px;
+    font-size: 14px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  /* Slider */
+  .slider {
+    display: block;
+  }
+
+  .slide img {
+    height: 250px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  .card-content h3 {
+    font-size: 16px;
+  }
+
+  .meta {
+    font-size: 12px;
+  }
+
+  .card-actions {
+    gap: 6px;
+    padding: 0 8px 10px;
+  }
+
+  .card-btn {
+    min-height: 34px;
+    font-size: 11px;
+    letter-spacing: 0.45px;
+    padding: 8px 6px;
+  }
+
+  /* Modal */
+  .modal-content {
+    width: 90%;
+    padding: 15px;
+  }
+.search-container {
+  display: flex;
+  order: 2;
+  margin-right: -50px; 
+}
+ .menu-search {
+    display: contents; 
+    gap: 0;
+    /* wrapper ကို remove effect → children တွေကို navbar ထဲ direct ထားသလိုဖြစ် */
+  }
+  .rating-toast {
+    font-size: 13px;
+    padding: 12px 14px;
+    max-width: 90%;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="menu-toggle">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+    <div class="logo">
+      <img src="images/nc.jpg" alt="Nightcore Manhwa Logo">
+    </div>
+    <div class="menu-search">
+    <div class="menu">
+    <a href="manhwa.html">Home</a>
+    <a href="page1.html">Manhwa</a>
+      <a href="page2.html">Completed</a>
+      <a href="page3.html">Trending</a>
+    </div>
+      <div class="search-container">
+        <button class="search-btn" type="button" aria-label="Open search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M16 16l4.5 4.5"></path>
+          </svg>
+        </button>
+        <div id="searchPopover" class="search-popover">
+          <div class="search-field">
+            <input type="text" id="searchInput" placeholder="Search manhwa...">
+            <button id="searchSubmit" type="button">Search</button>
+          </div>
+          <div id="searchResults" class="search-results">
+            <div class="search-no-results">Type to search manhwa by title...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="login-btn">Premium Login</button>
+      <button onclick="window.location.href='https://t.me/nura_Ri'">Premium ဝယ်ရန်</button>
+    </div>
+  </div>
+  <!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <h2>Login to Your Account</h2>
+    <form>
+      <label for="username">Username:</label><br>
+      <input type="text" id="username" name="username" required><br><br>
+      <label for="password">Password:</label><br>
+      <input type="password" id="password" name="password" required><br><br>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+  <!-- Slider -->
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+     <div class="slide">
+  <a href="https://t.me/nightcore_manhwa">
+    <img src="images/s1.png">
+  </a>
+</div>
+
+<div class="slide">
+  <a href="page2.html">
+    <img src="images/s2.png">
+  </a>
+</div>
+
+<div class="slide">
+  <a href="page3.html">
+    <img src="images/s3.png">
+  </a>
+</div>
+    </div>
+    <button class="prev" onclick="prevSlide()">❮</button>
+    <button class="next" onclick="nextSlide()">❯</button>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <!-- Grid Layout -->
+ <main>
+  <div class="grid">
+    <div class="card" data-id="friends">
+      <a href="page9.html" class="card-link">
+        <img src="images/1.jpg" alt="Friends">
+        <div class="card-content">
+          <h3>Friends</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="duty">
+      <a href="page10.html" class="card-link">
+        <img src="images/2.jpg" alt="Duty">
+        <div class="card-content">
+          <h3>Duty</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch">
+      <a href="page11.html" class="card-link">
+        <img src="images/3.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch2">
+      <a href="page12.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch3">
+      <a href="page13.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch4">
+      <a href="page14.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch5">
+      <a href="page15.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch6">
+      <a href="page16.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch7">
+      <a href="page17.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="watch8">
+      <a href="page18.html" class="card-link">
+        <img src="images/1.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Watch</h3>
+        </div>
+      </a>
+      <div class="card-stats">
+        <div class="views">
+          <svg class="eye-icon" viewBox="0 0 24 24">
+            <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="viewCount">0</span>
+        </div>
+        <div class="rating">
+          <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <span class="ratingValue">0.0</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+        <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+      </div>
+    </div>
+  </div>
+
+   <div class="pagination">
+      <a id="pagePrev" class="page-item arrow" href="#">«</a>
+      <a class="page-item active" href="manhwa.html">1</a>
+      <a class="page-item" href="page5.html">2</a>
+      <a class="page-item" href="page6.html">3</a>
+      <a class="page-item" href="page7.html">4</a>
+      <a class="page-item" href="page8.html">5</a>
+      <a id="pageNext" class="page-item arrow" href="#">»</a>
+    </div>
+  </main>
+<div id="ratingToast" class="rating-toast">သင့်rating အရင်တစ်ခါက ပေးပြီးပါပြီ</div>
+  <script>
+let index = 0;
+
+const slides = document.getElementById("slides");
+const slideItems = document.querySelectorAll(".slide");
+const totalSlides = slideItems.length;
+
+const dotsContainer = document.getElementById("dots");
+
+let interval;
+let isTransitioning = false;
+
+/* 🔥 Clone first slide (infinite effect) */
+const firstClone = slideItems[0].cloneNode(true);
+slides.appendChild(firstClone);
+
+/* ---------------- DOTS ---------------- */
+for (let i = 0; i < totalSlides; i++) {
+  let dot = document.createElement("span");
+  dot.classList.add("dot");
+  dot.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(dot);
+}
+
+/* ---------------- UPDATE DOTS ---------------- */
+function updateDots() {
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === (index % totalSlides));
+  });
+}
+
+/* ---------------- SHOW SLIDE ---------------- */
+function showSlide() {
+  slides.style.transition = "transform 0.6s ease";
+  slides.style.transform = `translateX(-${index * 100}%)`;
+  updateDots();
+}
+
+/* ---------------- NEXT SLIDE ---------------- */
+function nextSlide() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  stopAutoSlide();
+
+  index++;
+  showSlide();
+
+  if (index === totalSlides) {
+    setTimeout(() => {
+      slides.style.transition = "none";
+      index = 0;
+      slides.style.transform = `translateX(0)`;
+      updateDots();
+    }, 600);
+  }
+
+  setTimeout(() => {
+    isTransitioning = false;
+    startAutoSlide();
+  }, 650);
+}
+
+/* ---------------- PREV SLIDE ---------------- */
+function prevSlide() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  stopAutoSlide();
+
+  if (index === 0) {
+    slides.style.transition = "none";
+    index = totalSlides;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+
+    setTimeout(() => {
+      slides.style.transition = "transform 0.6s ease";
+      index--;
+      showSlide();
+    }, 20);
+  } else {
+    index--;
+    showSlide();
+  }
+
+  updateDots();
+
+  setTimeout(() => {
+    isTransitioning = false;
+    startAutoSlide();
+  }, 650);
+}
+
+/* ---------------- DOT CLICK ---------------- */
+function goToSlide(i) {
+  if (isTransitioning) return;
+  index = i;
+  showSlide();
+}
+
+/* ---------------- AUTO SLIDE ---------------- */
+function startAutoSlide() {
+  stopAutoSlide();
+  interval = setInterval(() => {
+    nextSlide();
+  }, 3000);
+}
+
+function stopAutoSlide() {
+  clearInterval(interval);
+}
+
+/* ---------------- INIT ---------------- */
+showSlide();
+startAutoSlide();
+
+    function setPaginationArrows() {
+      const activeItem = document.querySelector('.pagination .page-item.active');
+      const prevLink = document.getElementById('pagePrev');
+      const nextLink = document.getElementById('pageNext');
+      if (!activeItem || !prevLink || !nextLink) return;
+
+      const pageItems = Array.from(document.querySelectorAll('.pagination .page-item'))
+        .filter(item => !item.classList.contains('arrow'));
+      const activeIndex = pageItems.findIndex(item => item.classList.contains('active'));
+      if (activeIndex === -1) return;
+
+      const prevPage = pageItems[activeIndex - 1];
+      const nextPage = pageItems[activeIndex + 1];
+
+      if (prevPage) {
+        prevLink.href = prevPage.href;
+        prevLink.classList.remove('disabled');
+      } else {
+        prevLink.href = '#';
+        prevLink.classList.add('disabled');
+      }
+
+      if (nextPage) {
+        nextLink.href = nextPage.href;
+        nextLink.classList.remove('disabled');
+      } else {
+        nextLink.href = '#';
+        nextLink.classList.add('disabled');
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("loginModal");
+      const loginBtn = document.querySelector('.login-btn');
+      const closeBtn = document.getElementById("closeModal");
+
+      loginBtn.onclick = () => {
+        modal.style.display = "flex";
+      }
+
+      closeBtn.onclick = () => {
+        modal.style.display = "none";
+      }
+
+      window.onclick = (event) => {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      }
+
+      showSlide();
+      startAutoSlide();
+      const searchBtn = document.querySelector('.search-btn');
+      const searchPopover = document.getElementById('searchPopover');
+      const searchInput = document.getElementById('searchInput');
+      const searchSubmit = document.getElementById('searchSubmit');
+      const searchResults = document.getElementById('searchResults');
+      const cards = Array.from(document.querySelectorAll('.grid .card'));
+      const paginationContainer = document.getElementById('pagination');
+      const cardsPerPage = 3;
+      let currentPage = 1;
+
+      const pageCount = Math.max(1, Math.ceil(cards.length / cardsPerPage));
+
+      const renderPagination = () => {
+        if (!paginationContainer) return;
+        paginationContainer.innerHTML = '';
+
+        const createButton = (label, page, isArrow = false) => {
+          const button = document.createElement('a');
+          button.href = '#';
+          button.className = `page-item${isArrow ? ' arrow' : ''}${page < 1 || page > pageCount ? ' disabled' : ''}`;
+          button.textContent = label;
+          if (!isArrow && page === currentPage) {
+            button.classList.add('active');
+          }
+          if (page >= 1 && page <= pageCount) {
+            button.addEventListener('click', event => {
+              event.preventDefault();
+              showPage(page);
+            });
+          }
+          return button;
+        };
+
+        paginationContainer.appendChild(createButton('«', currentPage - 1, true));
+        for (let page = 1; page <= pageCount; page++) {
+          paginationContainer.appendChild(createButton(page.toString(), page));
+        }
+        paginationContainer.appendChild(createButton('»', currentPage + 1, true));
+      };
+
+      const showPage = (page) => {
+        if (!paginationContainer) return;
+        currentPage = Math.min(Math.max(page, 1), pageCount);
+        cards.forEach((card, index) => {
+          const pageIndex = Math.floor(index / cardsPerPage) + 1;
+          card.classList.toggle('paged-hidden', pageIndex !== currentPage);
+        });
+        renderPagination();
+      };
+
+      if (paginationContainer) {
+        showPage(1);
+      }
+
+      const updateSearchResults = () => {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (!query) {
+          cards.forEach(card => {
+            card.classList.remove('hidden', 'match');
+          });
+          searchResults.innerHTML = '<div class="search-no-results">Type to search manhwa by title...</div>';
+          return;
+        }
+
+        const matches = cards.filter(card => {
+          const title = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
+          return title.includes(query);
+        });
+
+        cards.forEach(card => {
+          if (matches.includes(card)) {
+            card.classList.remove('hidden');
+            card.classList.add('match');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('match');
+          }
+        });
+
+        if (!matches.length) {
+          searchResults.innerHTML = `<div class="search-no-results">No matches for "${searchInput.value}".</div>`;
+          return;
+        }
+
+        searchResults.innerHTML = matches.map(card => {
+          const title = card.querySelector('h3')?.textContent.trim() || '';
+          const href = card.querySelector('a')?.href || '#';
+          return `<a class="search-result glow" href="${href}"><strong>${title}</strong></a>`;
+        }).join('');
+      };
+
+      searchBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        searchPopover.classList.toggle('show');
+        if (searchPopover.classList.contains('show')) {
+          searchInput.focus();
+          updateSearchResults();
+        }
+      });
+
+      searchSubmit.addEventListener('click', updateSearchResults);
+      searchInput.addEventListener('input', updateSearchResults);
+      searchInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          updateSearchResults();
+        }
+      });
+      searchPopover.addEventListener('click', event => event.stopPropagation());
+
+      document.addEventListener('click', event => {
+        if (!searchPopover.contains(event.target) && event.target !== searchBtn) {
+          searchPopover.classList.remove('show');
+        }
+      });
+
+      setPaginationArrows();
+    });
+  </script>
+  <!-- Firebase SDK -->
+<script type="module">
+  // =======================
+  // 🔥 FIREBASE IMPORTS
+  // =======================
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  import { 
+    getFirestore, doc, getDoc, setDoc, increment, waitForPendingWrites
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // =======================
+  // 🔥 CONFIG
+  // =======================
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpDj-kBcY_TX49I6r2JdTUKTcgHupnOrU",
+    authDomain: "manhwa-5abb7.firebaseapp.com",
+    projectId: "manhwa-5abb7",
+    storageBucket: "manhwa-5abb7.appspot.com",
+    messagingSenderId: "963765726191",
+    appId: "1:963765726191:web:9462bc225822184b9c241a"
+  };
+
+  // =======================
+  // 🔥 INIT
+  // =======================
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const VIEW_QUEUE_KEY = "manhwa_pending_views";
+  const CARD_CACHE_KEY = "manhwa_card_stats";
+  const CARD_META_KEY = "manhwa_card_metadata";
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  function readJsonStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (err) {
+      console.warn(`Storage read error for ${key}:`, err);
+      return fallback;
+    }
+  }
+
+  function writeJsonStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (err) {
+      console.warn(`Storage write error for ${key}:`, err);
+    }
+  }
+
+  function getCardCache() {
+    return readJsonStorage(CARD_CACHE_KEY, {});
+  }
+
+  function getCachedCardStats(id) {
+    const cache = getCardCache();
+    return cache[id] || {};
+  }
+
+  function updateCachedCardStats(id, updates) {
+    const cache = getCardCache();
+    cache[id] = {
+      ...(cache[id] || {}),
+      ...updates
+    };
+    writeJsonStorage(CARD_CACHE_KEY, cache);
+    return cache[id];
+  }
+
+  function getPendingViews() {
+    return readJsonStorage(VIEW_QUEUE_KEY, {});
+  }
+
+  function setPendingViews(queue) {
+    writeJsonStorage(VIEW_QUEUE_KEY, queue);
+  }
+
+  function collectCardMetadata() {
+    return Array.from(document.querySelectorAll(".grid .card"))
+      .map((card) => {
+        const id = card.dataset.id;
+        const link = card.querySelector(".card-link");
+        const image = card.querySelector("img");
+        const title = card.querySelector("h3");
+        const actions = Array.from(card.querySelectorAll(".card-actions a")).map((action) => ({
+          href: action.getAttribute("href") || "#",
+          label: action.textContent.trim(),
+          className: action.className || "card-btn"
+        }));
+
+        if (!id || !link || !image || !title) {
+          return null;
+        }
+
+        return {
+          id,
+          pageHref: link.getAttribute("href") || "#",
+          imageSrc: image.getAttribute("src") || "",
+          imageAlt: image.getAttribute("alt") || title.textContent.trim(),
+          title: title.textContent.trim(),
+          actions
+        };
+      })
+      .filter(Boolean);
+  }
+
+  function syncCardMetadata() {
+    const metadata = collectCardMetadata();
+
+    if (metadata.length) {
+      writeJsonStorage(CARD_META_KEY, metadata);
+    }
+
+    return metadata;
+  }
+
+  function addPendingView(id) {
+    const queue = getPendingViews();
+    queue[id] = (queue[id] || 0) + 1;
+    setPendingViews(queue);
+  }
+
+  function removePendingView(id, count) {
+    const queue = getPendingViews();
+
+    if (!queue[id]) return;
+
+    queue[id] -= count;
+
+    if (queue[id] <= 0) {
+      delete queue[id];
+    }
+
+    setPendingViews(queue);
+  }
+
+  async function flushPendingViews() {
+    const entries = Object.entries(getPendingViews());
+
+    if (!entries.length) return;
+
+    for (const [pendingId, count] of entries) {
+      try {
+        await setDoc(doc(db, "manhwa", pendingId), {
+          views: increment(count)
+        }, { merge: true });
+
+        removePendingView(pendingId, count);
+      } catch (err) {
+        console.error("Pending view sync error:", err);
+      }
+    }
+
+    try {
+      await Promise.race([
+        waitForPendingWrites(db),
+        delay(1200)
+      ]);
+    } catch (err) {
+      console.error("Pending write wait error:", err);
+    }
+  }
+
+  // =======================
+  // 🔐 LOGIN
+  // =======================
+  const loginForm = document.querySelector("#loginModal form");
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          document.getElementById("loginModal").style.display = "none";
+          window.location.href = "premium.html";
+        })
+        .catch((error) => {
+          alert("Error: " + error.message);
+        });
+    });
+  }
+
+  // =======================
+  // 🍔 MENU TOGGLE
+  // =======================
+  const toggleBtn = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".menu");
+  const backdrop = document.querySelector(".backdrop");
+
+  if (toggleBtn && menu && backdrop) {
+    toggleBtn.addEventListener("click", () => {
+      menu.classList.toggle("show");
+      backdrop.classList.toggle("show");
+      toggleBtn.classList.toggle("active");
+    });
+
+    backdrop.addEventListener("click", () => {
+      menu.classList.remove("show");
+      backdrop.classList.remove("show");
+      toggleBtn.classList.remove("active");
+    });
+
+    menu.addEventListener("click", (e) => e.stopPropagation());
+  }
+
+  // =======================
+  // ⭐ STAR UI
+  // =======================
+  function highlightStars(stars, avg) {
+    stars.forEach((star, i) => {
+      star.classList.toggle("active", i < Math.round(avg));
+    });
+  }
+
+  // =======================
+  // 🔄 LOAD SINGLE CARD
+  // =======================
+  async function loadCard(card, id) {
+    const docRef = doc(db, "manhwa", id);
+    const viewEl = card.querySelector(".viewCount");
+    const ratingEl = card.querySelector(".ratingValue");
+    const stars = card.querySelectorAll(".stars span");
+    const cachedData = getCachedCardStats(id);
+
+    if (viewEl && Number.isFinite(Number(cachedData.views))) {
+      viewEl.innerText = formatViews(Number(cachedData.views));
+    }
+
+    if (ratingEl && Number.isFinite(Number(cachedData.ratingAvg))) {
+      ratingEl.innerText = Number(cachedData.ratingAvg).toFixed(1);
+    }
+
+    try {
+      const snap = await getDoc(docRef);
+
+      if (!snap.exists()) return;
+
+      const data = snap.data();
+      const views = Number(data.views) || 0;
+
+      // 👁 views
+      if (viewEl) viewEl.innerText = formatViews(views);
+      // ⭐ rating (SAFE FIX)
+      let avg = 0;
+      if (data.ratingCount && data.ratingCount > 0) {
+        avg = data.ratingTotal / data.ratingCount;
+      }
+
+      if (ratingEl) ratingEl.innerText = avg.toFixed(1);
+
+      highlightStars(stars, avg);
+      updateCachedCardStats(id, {
+        views,
+        ratingAvg: avg
+      });
+    } catch (err) {
+      console.error("Load card error:", err);
+    }
+  }
+
+  // =======================
+  // 🔥 LOAD ALL CARDS
+  // =======================
+  async function initCards() {
+    await flushPendingViews();
+
+    document.querySelectorAll(".card").forEach((card) => {
+      const id = card.dataset.id;
+      const docRef = doc(db, "manhwa", id);
+
+      // 🔄 Initial load
+      loadCard(card, id);
+
+      const stars = card.querySelectorAll(".stars span");
+
+      // =======================
+      // ⭐ RATING CLICK
+      // =======================
+      stars.forEach(star => {
+        star.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const alreadyRated = localStorage.getItem("rated_" + id);
+          if (alreadyRated) {
+            showRatingToast();
+            return;
+          }
+
+          const value = Number(star.dataset.value);
+
+          try {
+            await setDoc(docRef, {
+              ratingTotal: increment(value),
+              ratingCount: increment(1)
+            }, { merge: true });
+
+            localStorage.setItem("rated_" + id, value);
+
+            await loadCard(card, id); // ✅ reload after rating
+
+          } catch (err) {
+            console.error("Rating error:", err);
+          }
+        });
+      });
+
+      // =======================
+      // 👁 VIEW COUNT
+      // =======================
+      const link = card.querySelector(".card-link");
+
+      if (link) {
+        link.addEventListener("click", async (e) => {
+          e.preventDefault();
+
+          if (link.dataset.opening === "true") return;
+
+          link.dataset.opening = "true";
+
+          const viewEl = card.querySelector(".viewCount");
+          const currentViews = Number(getCachedCardStats(id).views) || 0;
+          const nextViews = currentViews + 1;
+
+          updateCachedCardStats(id, { views: nextViews });
+          if (viewEl) viewEl.innerText = formatViews(nextViews);
+
+          addPendingView(id);
+
+          try {
+            await setDoc(docRef, {
+              views: increment(1)
+            }, { merge: true });
+
+            removePendingView(id, 1);
+
+            await Promise.race([
+              waitForPendingWrites(db),
+              delay(1200)
+            ]);
+          } catch (err) {
+            console.error("View error:", err);
+          } finally {
+            window.location.href = link.href;
+          }
+        });
+      }
+    });
+  }
+
+  syncCardMetadata();
+  void initCards();
+
+let startX = 0;
+let currentTranslate = 0;
+let prevTranslate = 0;
+let isDragging = false;
+
+// mouse + touch start
+slides.addEventListener("mousedown", startDrag);
+slides.addEventListener("touchstart", startDrag);
+
+// move
+slides.addEventListener("mousemove", drag);
+slides.addEventListener("touchmove", drag);
+
+// end
+slides.addEventListener("mouseup", endDrag);
+slides.addEventListener("mouseleave", endDrag);
+slides.addEventListener("touchend", endDrag);
+
+function startDrag(e) {
+  isDragging = true;
+  startX = getPositionX(e);
+  prevTranslate = -index * slides.offsetWidth;
+
+  slides.style.transition = "none";
+  stopAutoSlide(); // auto slide stop while dragging
+}
+
+function drag(e) {
+  if (!isDragging) return;
+
+  const currentX = getPositionX(e);
+  const diff = currentX - startX;
+
+  currentTranslate = prevTranslate + diff;
+  slides.style.transform = `translateX(${currentTranslate}px)`;
+}
+
+function endDrag() {
+  if (!isDragging) return;
+  isDragging = false;
+
+  const movedBy = currentTranslate - prevTranslate;
+
+  // 👉 swipe threshold
+  if (movedBy < -50) {
+    nextSlide();
+  } else if (movedBy > 50) {
+    prevSlide();
+  } else {
+    showSlide();
+  }
+
+  startAutoSlide(); // resume auto
+}
+
+function getPositionX(e) {
+  return e.type.includes("mouse") ? e.pageX : e.touches[0].clientX;
+}
+function showRatingToast() {
+  const toast = document.getElementById("ratingToast");
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+function formatViews(num) {
+  num = Number(num);
+
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + "M";
+  }
+
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1) + "K";
+  }
+
+  return num;
+}
+</script>
+</body>
+</html>

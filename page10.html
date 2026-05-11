@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Rating</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0d0d0f, #141a2f);
+      color: #eee;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .star {
+      font-size: 36px;
+      color: #444;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    /* Default rating color (yellow stars) */
+    .star.default {
+      color: gold;
+      text-shadow: 0 0 6px gold;
+    }
+
+    /* Active (user-selected) rating color (cyber cyan) */
+    .star.active {
+      color: #00f0ff;
+      text-shadow: 0 0 10px #00f0ff;
+    }
+
+    .rating-text {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #4af3ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Queen Bee Rating</h1>
+  <div class="stars" id="starContainer">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+  <div class="rating-text" id="ratingText">Average Rating: 4.3</div>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const ratingText = document.getElementById('ratingText');
+
+    // Show default rating (4.3 ≈ 4 stars highlighted in yellow)
+    const defaultRating = 4;
+    for (let i = 0; i < defaultRating; i++) {
+      stars[i].classList.add('default');
+    }
+
+    // User click event
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const value = parseInt(star.getAttribute('data-value'));
+
+        // Reset all stars
+        stars.forEach(s => s.classList.remove('active'));
+
+        // Highlight selected stars in cyan
+        for (let i = 0; i < value; i++) {
+          stars[i].classList.add('active');
+        }
+
+        // Show rating text
+        ratingText.textContent = `You rated: ${value} star(s)`;
+
+        // Save rating to localStorage
+        localStorage.setItem('userRating', value);
+      });
+    });
+
+    // Load saved rating if exists
+    const savedRating = localStorage.getItem('userRating');
+    if (savedRating) {
+      stars.forEach(s => s.classList.remove('default'));
+      for (let i = 0; i < savedRating; i++) {
+        stars[i].classList.add('active');
+      }
+      ratingText.textContent = `Your previous rating: ${savedRating} star(s)`;
+    }
+  </script>
+</body>
+</html>

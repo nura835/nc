@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" data-id="friends">
+  <img src="images/1.jpg" alt="Friends">
+  <div class="card-content">
+    <h3>Friends</h3>
+    <div class="meta" id="meta-friends">— Views • Rating —</div>
+    <button id="view-btn">View</button>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+const firebaseConfig = { /* your config */ };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const comicId = 'friends';
+const metaEl = document.getElementById('meta-friends');
+const viewBtn = document.getElementById('view-btn');
+
+async function loadUserData(user) {
+  const userDocRef = doc(db, 'user_comic_stats', `${user.uid}_${comicId}`);
+  const userSnap = await getDoc(userDocRef);
+  const comicAggRef = doc(db, 'comics', comicId);
+  const aggSnap = await getDoc(comicAggRef);
+
+  const userData = userSnap.exists() ? userSnap.data() : { views:0, rating:null };
+  const aggData = aggSnap.exists() ? aggSnap.data() : { totalViews:0, avgRating:null };
+
+  metaEl.textContent = `${userData.views} Views • Rating ${userData.rating ?? '—'} • Total ${aggData.totalViews} Views`;
+}
+
+// increment view with rate limit (e.g., count only once per 1 hour)
+async function incrementView(user) {
+  const userDocRef = doc(db, 'user_comic_stats', `${user.uid}_${comicId}`);
+  const comicAggRef = doc(db, 'comics', comicId);
+  const MIN_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
+
+  try {
+    await runTransaction(db, async (tx) => {
+      const uSnap = await tx.get(userDocRef);
+      const now = Date.now();
+
+      let userViews = 0;
+      let lastViewed = 0;
+      if (uSnap.exists()) {
+        const d = uSnap.data();
+        userViews = d.views || 0;
+        lastViewed = d.lastViewed ? d.lastViewed.toMillis() : 0;
+      }
+
+      // only increment if lastViewed older than MIN_INTERVAL_MS
+      if (now - lastViewed > MIN_INTERVAL_MS) {
+        // update user doc
+        tx.set(userDocRef, {
+          userId: user.uid,
+          comicId,
+          views: userViews + 1,
+          lastViewed: serverTimestamp()
+        }, { merge: true });
+
+        // update aggregate
+        const aggSnap = await tx.get(comicAggRef);
+        const total = aggSnap.exists() ? (aggSnap.data().totalViews || 0) + 1 : 1;
+        tx.set(comicAggRef, { totalViews: total }, { merge: true });
+      }
+    });
+
+    // refresh UI
+    loadUserData(user);
+  } catch (err) {
+    console.error('Transaction failed', err);
+  }
+}
+
+// auth and event wiring
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loadUserData(user);
+    viewBtn.onclick = () => incrementView(user);
+  } else {
+    viewBtn.onclick = async () => {
+      // quick sign-in flow (Google)
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    };
+  }
+});
+</script>
+</body>
+</html>

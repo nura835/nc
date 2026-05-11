@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queen Bee Detail</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top left, #0d0d0f, #141a2f);
+      color: #eee;
+      line-height: 1.6;
+    }
+
+    .page-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 12px;
+    }
+
+   .breadcrumb {
+  font-size: 14px;
+  color: #00f0ff;              /* cyber cyan color */
+  text-decoration: none;       /* underline remove */
+  text-shadow: 0 0 8px #00f0ff; /* glow effect */
+  font-weight: 500;
+}
+
+.breadcrumb a {
+  color: #00f0ff;
+  text-decoration: none;       /* remove underline for links */
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.breadcrumb a:hover {
+  color: #4af3ff;              /* brighter cyan on hover */
+  text-shadow: 0 0 12px #00f0ff;
+}
+
+    /* Detail Section */
+    .detail-container {
+      display: flex;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(20, 28, 44, 0.85);
+      border: 1px solid rgba(0, 255, 255, 0.12);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .detail-container img {
+      width: 280px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.25);
+    }
+
+    .detail-info h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: #4af3ff;
+    }
+
+    .rating-text {
+      font-size: 14px;
+      color: #ffd966;
+      margin-top: 6px;
+    }
+
+    .meta {
+      font-size: 14px;
+      margin: 6px 0;
+      color: #cce7ff;
+      opacity: 0.9;
+    }
+
+    .genres span {
+      display: inline-block;
+      margin: 6px 6px 0 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #00f0ff;
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-right: 12px;
+      background: rgba(0,255,255,0.1);
+      color: #00f0ff;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid #00f0ff;
+      text-shadow: 0 0 6px #00f0ff;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: #00f0ff;
+      color: #0d0d0f;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+
+    /* Episode Section */
+    .section-title {
+      max-width: 1200px;
+      margin: 30px auto 12px;
+      padding: 12px 20px;
+      font-size: 20px;
+      color: #00f0ff;
+      border-left: 4px solid #00f0ff;
+    }
+
+    .episode-box {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: rgba(20, 28, 44, 0.85);
+      border: 1px solid rgba(0, 255, 255, 0.12);
+      border-radius: 12px;
+    }
+
+    .episode-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      margin: 8px 0;
+      background: rgba(0,255,255,0.1);
+      color: #00f0ff;
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid #00f0ff;
+      text-shadow: 0 0 6px #00f0ff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .episode-btn:hover {
+      background: #00f0ff;
+      color: #0d0d0f;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+
+    /* User Rating Section */
+    .user-rating {
+  max-width: 600px;       /* narrower box */
+  margin: 20px auto;
+  padding: 16px;
+  background: rgba(20, 28, 44, 0.85);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.15);
+}
+
+.user-rating h2 {
+  font-size: 20px;
+  color: #00f0ff;
+  margin-bottom: 10px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 6px;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.star {
+  font-size: 32px;
+  color: #444;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.star.active {
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+.submit-btn {
+  display: none;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: rgba(0,255,255,0.1);
+  color: #00f0ff;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 2px solid #00f0ff;
+  text-shadow: 0 0 6px #00f0ff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  background: #00f0ff;
+  color: #0d0d0f;
+  box-shadow: 0 0 12px #00f0ff;
+}
+
+.user-rating-text {
+  font-size: 13px;
+  color: #4af3ff;
+  margin-top: 6px;
+}
+
+    
+
+   
+    /* Webkit browsers (Chrome, Edge, Safari) */
+.episode-box::-webkit-scrollbar {
+  width: 10px; /* scrollbar width */
+}
+
+.episode-box::-webkit-scrollbar-track {
+  background: rgba(20, 28, 44, 0.85); /* dark track background */
+  border-radius: 10px;
+}
+
+.episode-box::-webkit-scrollbar-thumb {
+  background: #00f0ff; /* cyan thumb */
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00f0ff; /* glow effect */
+}
+
+.episode-box::-webkit-scrollbar-thumb:hover {
+  background: #4af3ff; /* brighter cyan on hover */
+  box-shadow: 0 0 14px #00f0ff;
+}
+
+/* Firefox */
+.episode-box {
+  scrollbar-width: thin;
+  scrollbar-color: #00f0ff rgba(20, 28, 44, 0.85);
+}
+.premium-badge {
+  background: rgba(255, 217, 102, 0.15); /* faint gold background */
+  color: #ffd966;                        /* gold text */
+  border: 1px solid #ffd966;             /* gold border */
+  border-radius: 8px;                    /* rounded corners */
+  padding: 2px 8px;                      /* spacing inside badge */
+  font-size: 12px;
+  margin-left: 10px;
+  text-shadow: 0 0 6px #ffd966;          /* glow effect */
+}
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(13, 13, 15, 0.95); /* dark background */
+  color: #00f0ff;                     /* cyber cyan text */
+  padding: 20px 30px;
+  border: 2px solid #00f0ff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00f0ff;       /* cyan glow */
+  text-align: center;
+  z-index: 1000;
+}
+
+.modal.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.modal-close {
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: #00f0ff;   /* cyan background */
+  color: #0d0d0f;        /* dark text */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 0 12px #00f0ff;
+  transition: all 0.3s ease;
+}
+.modal-close:hover {
+  background: #4af3ff;   /* brighter cyan on hover */
+  box-shadow: 0 0 16px #00f0ff;
+}
+/* Already Rated Modal */
+#ratedModal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+
+  background: rgba(13,13,15,0.96);
+  border: 2px solid #00f0ff;
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 280px;
+  text-align: center;
+
+  box-shadow: 0 0 25px #00f0ff;
+}
+
+#ratedModal.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+#ratedModal p {
+  color: #00f0ff;
+  font-size: 16px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 8px #00f0ff;
+}
+
+#ratedOkBtn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #00f0ff;
+  color: #0d0d0f;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 12px #00f0ff;
+  transition: 0.3s;
+}
+
+#ratedOkBtn:hover {
+  background: #4af3ff;
+  box-shadow: 0 0 18px #00f0ff;
+}
+
+
+
+/* Mobile friendly adjustments */
+    @media (max-width: 768px) {
+      .detail-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .detail-container img {
+        width: 90%;
+      }
+      .detail-info h1 {
+        font-size: 22px;
+      }
+      .episode-box {
+        max-height: 220px;
+      }
+      .user-rating {
+    max-width: 90%;
+    padding: 12px;
+  }
+  .star {
+    font-size: 26px;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 10px;
+  }
+  .modal {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+  .modal-close {
+    font-size: 14px;
+    padding: 8px;
+  }
+    }
+  </style>
+</head>
+<body>
+<header class="page-header">
+    <div class="breadcrumb"> <a href="manhwa.html">Home</a> 
+     / <a href="page9.html">Queen Bee</a></div>
+</header>
+
+<!-- Detail Section -->
+<section class="detail-container">
+  <img src="images/1.jpg" alt="Queen Bee">
+  <div class="detail-info">
+    <h1>Queen Bee</h1>
+    <!-- Fixed Rating -->
+    <div class="rating-text">Average Rating: 0.0 / 5</div>
+
+    <p class="meta">Rank: 25th • 103.2K views</p>
+    <p class="meta">Alternative: 집주인 딸내미, Landlord's Little Daughter</p>
+    <p class="meta">Author(s): Active Volcano</p>
+    <p class="meta">Artist(s): Andrew</p>
+    <div class="genres">
+      <span>Action</span>
+      <span>Drama</span>
+      <span>Mature</span>
+      <span>Romance</span>
+      <span>Seinen</span>
+    </div>
+    <p class="meta">Status: OnGoing</p>
+    <div class="buttons">
+      <a href="episodes/ep1.html" class="btn">Read first</a>
+      <a href="#" class="btn">Read Last</a>
+    </div>
+  </div>
+</section>
+
+<!-- Scrollable Episode Section -->
+<h2 class="section-title">အပိုင်းများ:</h2>
+<div class="episode-box" id="episodeBox">
+  <!-- Episodes will be generated here -->
+</div>
+  <!-- Separate User Rating Section -->
+  <section class="user-rating">
+    <h2>သင့် Rating ပေးပါ</h2>
+    <div class="stars" id="starContainer">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <button class="submit-btn" id="submitBtn">Submit</button>
+    <div class="user-rating-text" id="userRatingText">Click a star to rate</div>
+
+    <div id="premiumModal" class="modal">
+  <p>premium user များသာ ဖတ်ရှုနိုင်သည်</p>
+  <button class="modal-close" id="closeModal">OK</button>
+</div>
+
+<!-- Already Rated Modal -->
+<div id="ratedModal" class="modal">
+  <div class="custom-modal-box">
+    <p>သင့် rating အရင်တစ်ခါက ပေးပြီးပါပြီ</p>
+    <button id="ratedOkBtn">OK</button>
+  </div>
+</div>
+  </section>
+  
+   <script type="module">
+
+// =======================
+// 🔥 FIREBASE IMPORTS
+// =======================
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  updateDoc,
+  increment
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+
+// =======================
+// 🔥 FIREBASE CONFIG
+// =======================
+const firebaseConfig = {
+  apiKey: "AIzaSyCpDj-kBcY_TX49I6r2JdTUKTcgHupnOrU",
+  authDomain: "manhwa-5abb7.firebaseapp.com",
+  projectId: "manhwa-5abb7",
+  storageBucket: "manhwa-5abb7.appspot.com",
+  messagingSenderId: "963765726191",
+  appId: "1:963765726191:web:9462bc225822184b9c241a"
+};
+
+
+// =======================
+// 🔥 INIT
+// =======================
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+// =======================
+// 🔥 MANHWA ID
+// =======================
+const manhwaId = "watch4";
+
+const docRef = doc(db, "manhwa", manhwaId);
+
+
+// =======================
+// ⭐ ELEMENTS
+// =======================
+const stars = document.querySelectorAll(".star");
+const submitBtn = document.getElementById("submitBtn");
+const userRatingText =
+document.getElementById("userRatingText");
+
+let selectedValue = 0;
+
+
+// =======================
+// ⭐ LOAD CURRENT RATING
+// =======================
+async function loadRating() {
+
+  const snap = await getDoc(docRef);
+
+  if (!snap.exists()) return;
+
+  const data = snap.data();
+
+  let avg = 0;
+
+  if (data.ratingCount > 0) {
+    avg =
+      data.ratingTotal /
+      data.ratingCount;
+  }
+
+  document.querySelector(
+    ".rating-text"
+  ).innerText =
+    `Average Rating: ${avg.toFixed(1)} / 5`;
+
+}
+
+loadRating();
+// =======================
+// ⭐ LOAD USER RATING
+// =======================
+const savedRating =
+localStorage.getItem(
+  "rated_" + manhwaId
+);
+
+if (savedRating) {
+
+  selectedValue =
+    parseInt(savedRating);
+
+  // highlight saved stars
+  for (
+    let i = 0;
+    i < selectedValue;
+    i++
+  ) {
+
+    stars[i].classList.add(
+      "active"
+    );
+
+  }
+
+  submitBtn.style.display =
+    "inline-block";
+
+  submitBtn.textContent =
+    "✔ Submitted";
+
+  submitBtn.style.background =
+    "#00f0ff";
+
+  submitBtn.style.color =
+    "#0d0d0f";
+
+  submitBtn.style.boxShadow =
+    "0 0 15px #00f0ff";
+
+  userRatingText.textContent =
+    `Your rating: ${selectedValue} star(s)`;
+
+}
+
+// =======================
+// ⭐ STAR CLICK
+// =======================
+stars.forEach((star) => {
+
+  star.addEventListener("click", () => {
+
+    selectedValue =
+      parseInt(star.dataset.value);
+
+    // reset
+    stars.forEach((s) =>
+      s.classList.remove("active")
+    );
+
+    // highlight
+    for (let i = 0; i < selectedValue; i++) {
+      stars[i].classList.add("active");
+    }
+
+    submitBtn.style.display =
+      "inline-block";
+
+    userRatingText.textContent =
+      `You selected: ${selectedValue} star(s)`;
+
+  });
+
+});
+
+
+// =======================
+// ⭐ SUBMIT RATING
+// =======================
+submitBtn.addEventListener(
+  "click",
+  async () => {
+
+    if (selectedValue === 0) return;
+
+    const alreadyRated =
+      localStorage.getItem(
+        "rated_" + manhwaId
+      );
+
+    if (alreadyRated) {
+
+      document
+  .getElementById("ratedModal")
+  .classList.add("show");
+      return;
+    }
+
+    try {
+
+      await updateDoc(docRef, {
+
+        ratingTotal:
+          increment(selectedValue),
+
+        ratingCount:
+          increment(1)
+
+      });
+
+      localStorage.setItem(
+        "rated_" + manhwaId,
+        selectedValue
+      );
+
+      submitBtn.textContent =
+        "✔ Submitted";
+
+      submitBtn.style.background =
+        "#00f0ff";
+
+      submitBtn.style.color =
+        "#0d0d0f";
+
+      submitBtn.style.boxShadow =
+        "0 0 15px #00f0ff";
+
+      userRatingText.textContent =
+        `Your rating (${selectedValue} star(s)) has been submitted!`;
+
+      // 🔥 reload average
+      loadRating();
+
+    } catch (err) {
+
+      console.error(
+        "Rating error:",
+        err
+      );
+
+    }
+
+  }
+);
+
+
+// =======================
+// 🎬 EPISODES
+// =======================
+const episodeBox =
+document.getElementById("episodeBox");
+
+const modal =
+document.getElementById("premiumModal");
+
+const closeModal =
+document.getElementById("closeModal");
+
+
+for (let i = 20; i >= 1; i--) {
+
+  const link =
+    document.createElement("a");
+
+  link.href =
+    `episodes/ep${i}.html`;
+
+  link.className =
+    "episode-btn";
+
+  const episodeText =
+    document.createElement("span");
+
+  episodeText.textContent =
+    `အပိုင်း ${i}`;
+
+  link.appendChild(episodeText);
+
+  // premium episodes
+  if (i >= 3) {
+
+    const premiumTag =
+      document.createElement("span");
+
+    premiumTag.textContent =
+      "Premium";
+
+    premiumTag.className =
+      "premium-badge";
+
+    link.appendChild(premiumTag);
+
+    // show modal
+    link.addEventListener(
+      "click",
+      function(e) {
+
+        e.preventDefault();
+
+        modal.classList.add("show");
+
+      }
+    );
+
+  }
+
+  episodeBox.appendChild(link);
+
+}
+
+
+// =======================
+// ❌ CLOSE MODAL
+// =======================
+closeModal.addEventListener(
+  "click",
+  () => {
+
+    modal.classList.remove("show");
+
+  }
+);
+// close rated modal
+const ratedOkBtn =
+document.getElementById("ratedOkBtn");
+
+ratedOkBtn.addEventListener(
+  "click",
+  () => {
+
+    document
+      .getElementById("ratedModal")
+      .classList.remove("show");
+
+  }
+);
+</script>

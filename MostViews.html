@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinnia Manhwa - Most Views</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: 'Orbitron', sans-serif;
+        background: radial-gradient(circle at top left, #0d0d0f, #1a1a2e);
+        color: #eee;
+        min-height: 100vh;
+      }
+
+      main {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 24px;
+        margin: 24px 20px;
+        background: rgba(10, 15, 30, 0.75);
+        border: 1px solid rgba(0, 255, 255, 0.18);
+        box-shadow: 0 0 24px rgba(0, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        border-radius: 999px;
+      }
+
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        justify-content: center;
+      }
+
+      nav li {
+        margin: 0;
+      }
+
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        color: #eee;
+        text-decoration: none;
+        border-radius: 999px;
+        background: rgba(0, 255, 255, 0.08);
+        border: 1px solid transparent;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        white-space: nowrap;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #00f0ff;
+        background: rgba(0, 255, 255, 0.18);
+        border-color: rgba(0, 255, 255, 0.45);
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(240px, 1fr));
+        gap: 24px;
+        width: min(100%, 1200px);
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .grid > * {
+        min-width: 0;
+      }
+
+      .card {
+        border: 1px solid #00f0ff;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 0 12px #00f0ff;
+        width: 200px;
+        padding-bottom: 10px;
+        background: rgba(10, 15, 30, 0.75);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 255, 255, 0.28);
+        box-shadow: 0 18px 50px rgba(0, 255, 255, 0.14);
+      }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-link {
+        display: block;
+        flex: 1 1 auto;
+        text-decoration: none;
+      }
+
+      .card-content {
+        padding: 10px;
+      }
+
+      .card-content h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: #4af3ff;
+      }
+
+      .card-stats {
+        margin-bottom: 20px;
+        margin-top: 8px;
+        padding: 10px;
+        border-radius: 12px;
+        background: rgba(0,255,255,0.05);
+        border: 1px solid rgba(0,255,255,0.25);
+        box-shadow: 0 0 15px rgba(0,255,255,0.25);
+      }
+
+      .eye-icon {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: #00f0ff;
+        stroke-width: 2;
+        filter: drop-shadow(0 0 6px #00f0ff);
+      }
+
+      .views {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #00f0ff;
+      }
+
+      .rating {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+      }
+
+      .stars span {
+        cursor: pointer;
+        font-size: 16px;
+        color: rgba(0,255,255,0.3);
+        transition: 0.2s;
+      }
+
+      .stars span.active,
+      .stars span:hover {
+        color: #00f0ff;
+        text-shadow: 0 0 10px #00f0ff;
+      }
+
+      #ratingValue {
+        color: #00f0ff;
+        font-weight: bold;
+      }
+
+      .card-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 0 10px 16px;
+        margin-top: 8px;
+      }
+
+      .card-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 240, 255, 0.45);
+        background: rgba(0, 240, 255, 0.08);
+        color: #cfffff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        cursor: pointer;
+        line-height: 1.1;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        box-shadow: 0 0 8px rgba(0, 240, 255, 0.1);
+        text-align: center;
+      }
+
+      .card-btn:hover,
+      .card-btn:focus-visible,
+      .card-btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 0 22px rgba(0, 240, 255, 0.6);
+        background: rgba(0, 240, 255, 0.18);
+        border-color: rgba(0, 240, 255, 0.95);
+        color: #ffffff;
+      }
+
+      .card-read-btn {
+        background: rgba(8, 28, 42, 0.88);
+        color: #d6ffff;
+      }
+
+      .card-read-btn:hover,
+      .card-read-btn:focus-visible,
+      .card-read-btn:active {
+        background: linear-gradient(135deg, #58f8ff, #00e1ff);
+        color: #031018;
+        box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+      }
+
+      @media (min-width: 1025px) {
+        .grid {
+          grid-template-columns: repeat(3, 200px);
+          justify-content: center;
+          gap: 80px;
+          padding: 20px;
+        }
+
+        .card {
+          width: 200px;
+        }
+
+        .card img {
+          width: 200px;
+          height: 289px;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          margin: 10px 0px;
+          padding: 10px 6px;
+          width: 100%;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          backdrop-filter: none;
+        }
+
+        nav ul {
+          flex-wrap: nowrap;
+          justify-content: space-between;
+          gap: 6px;
+          overflow-x: auto;
+          padding-bottom: 6px;
+        }
+
+        nav a {
+          width: auto;
+          padding: 8px 12px;
+          font-size: 11px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 0 12px;
+          width: 100%;
+          box-sizing: border-box;
+          gap: 12px;
+        }
+
+        .card {
+          width: 100%;
+        }
+
+        .card img {
+          height: auto;
+          aspect-ratio: 2/3;
+        }
+      }
+
+      .home-top {
+        max-width: 1200px;
+        margin: 10px auto;
+        padding: 0 20px;
+      }
+
+      .home-text {
+        color: #00f0ff;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 1px;
+        opacity: 0.85;
+        transition: 0.25s;
+      }
+
+      .home-text:hover {
+        opacity: 1;
+        text-shadow: 0 0 8px #00f0ff;
+      }
+
+      .rating-toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(0, 255, 255, 0.12);
+        border: 1px solid #00f0ff;
+        color: #00f0ff;
+        padding: 14px 18px;
+        border-radius: 14px;
+        box-shadow: 0 0 20px #00f0ff;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s ease;
+        z-index: 10000;
+      }
+
+      .rating-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+</head>
+<body>
+  <header class="page-header">
+   <div class="home-top">
+      <a href="manhwa.html" class="home-text">« Home</a>
+    </div>
+  </header>
+    <nav>
+      <ul>
+        <li><a href="page1.html">Latest</a></li>
+        <li><a href="Rating.html">Rating</a></li>
+        <li><a href="Trending.html">Trending</a></li>
+        <li><a href="MostViews.html" class="active">Most Views</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="grid" id="mostViewCards"></section>
+    </main>
+
+    <div id="ratingToast" class="rating-toast">သင့်rating အရင်တစ်ခါက ပေးပြီးပါပြီ</div>
+
+  <script src="manhwa-shared-data.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, increment, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCpDj-kBcY_TX49I6r2JdTUKTcgHupnOrU",
+      authDomain: "manhwa-5abb7.firebaseapp.com",
+      projectId: "manhwa-5abb7",
+      storageBucket: "manhwa-5abb7.firebasestorage.app",
+      messagingSenderId: "963765726191",
+      appId: "1:963765726191:web:9462bc225822184b9c241a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const formatViews = (n) => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : n;
+
+    async function ensureAuth() { if (!auth.currentUser) await signInAnonymously(auth); }
+
+    function getMetaById(id) {
+      const list = Array.isArray(window.MANHWA_CARDS) ? window.MANHWA_CARDS : [];
+      return list.find((c) => c?.id === id) || null;
+    }
+
+    function createCard(docSnap) {
+      const data = docSnap.data() || {};
+      const id = docSnap.id;
+      const meta = getMetaById(id);
+      const avg = data.ratingCount > 0 ? (data.ratingTotal / data.ratingCount).toFixed(1) : "0.0";
+      const pageHref = data.link || meta?.pageHref || "#";
+      const imageSrc = data.image || meta?.imageSrc || "";
+      const imageAlt = data.title || meta?.imageAlt || meta?.title || "";
+      const title = data.title || meta?.title || "No Title";
+      const ep1 = data.ep1 || meta?.actions?.[0]?.href || "#";
+      const ep2 = data.ep2 || meta?.actions?.[1]?.href || "#";
+      
+      const div = document.createElement("div");
+      div.className = "card";
+      div.dataset.id = id;
+      div.innerHTML = `
+        <a href="${pageHref}" class="card-link">
+          <img src="${imageSrc}" alt="${imageAlt}">
+          <div class="card-content"><h3>${title}</h3></div>
+        </a>
+        <div class="card-stats">
+          <div class="views">
+            <svg class="eye-icon" viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="viewCount">${formatViews(data.views || 0)}</span>
+          </div>
+          <div class="rating">
+            <div class="stars">
+              ${[1,2,3,4,5].map(v => `<span data-value="${v}" class="${v <= Math.round(avg) ? 'active' : ''}">★</span>`).join('')}
+            </div>
+            <span id="ratingValue">${avg}</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="${ep1}" class="card-btn card-read-btn">အပိုင်း-၁</a>
+          <a href="${ep2}" class="card-btn card-read-btn">အပိုင်း-</a>
+        </div>
+      `;
+
+      div.querySelectorAll(".stars span").forEach(star => {
+        star.onclick = async (e) => {
+          e.preventDefault();
+          const key = "rated_" + id;
+          if (localStorage.getItem(key)) {
+            const toast = document.getElementById("ratingToast");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+            return;
+          }
+          const val = Number(star.dataset.value);
+          await setDoc(doc(db, "manhwa", id), { ratingTotal: increment(val), ratingCount: increment(1) }, { merge: true });
+          localStorage.setItem(key, val);
+          location.reload();
+        };
+      });
+
+      div.querySelector(".card-link").onclick = async (e) => {
+        e.preventDefault();
+        const link = e.currentTarget.href;
+        await setDoc(doc(db, "manhwa", id), { views: increment(1) }, { merge: true });
+        window.location.href = link;
+      };
+
+      return div;
+    }
+
+    async function loadMostViews() {
+      const container = document.getElementById("mostViewCards");
+      const q = query(collection(db, "manhwa"), orderBy("views", "desc"));
+      const snap = await getDocs(q);
+      container.innerHTML = "";
+      snap.forEach(doc => container.appendChild(createCard(doc)));
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await ensureAuth();
+      await loadMostViews();
+    });
+  </script>
+</body>
+</html>

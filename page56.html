@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinnia Manhwa - Filter</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: 'Orbitron', sans-serif;
+        background: radial-gradient(circle at top left, #0d0d0f, #1a1a2e);
+        color: #eee;
+        min-height: 100vh;
+      }
+
+      main {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 24px;
+        margin: 24px 20px;
+        background: rgba(10, 15, 30, 0.75);
+        border: 1px solid rgba(0, 255, 255, 0.18);
+        box-shadow: 0 0 24px rgba(0, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        border-radius: 999px;
+      }
+
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        justify-content: center;
+      }
+
+      nav li {
+        margin: 0;
+      }
+
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        color: #eee;
+        text-decoration: none;
+        border-radius: 999px;
+        background: rgba(0, 255, 255, 0.08);
+        border: 1px solid transparent;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        white-space: nowrap;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #00f0ff;
+        background: rgba(0, 255, 255, 0.18);
+        border-color: rgba(0, 255, 255, 0.45);
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(240px, 1fr));
+        gap: 24px;
+        width: min(100%, 1200px);
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .grid > * {
+        min-width: 0;
+      }
+
+      .card {
+  border: 1px solid #00f0ff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 12px #00f0ff;
+  width: 200px;
+
+  padding-bottom: 10px; /* ✅ ဒီဟာထည့် */
+}
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 0 10px 16px; /* ✅ bottom padding တိုး */
+  margin-top: 8px;      /* ✅ အပေါ်ကနေခွာ */
+}
+      .card-link {
+      display: block;
+      flex: 1 1 auto;
+      text-decoration: none;
+    }
+    .card-content {
+      padding: 10px;
+    }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 255, 255, 0.28);
+        box-shadow: 0 18px 50px rgba(0, 255, 255, 0.14);
+      }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-content h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: #4af3ff;
+      }
+
+      .card-content .meta {
+        margin: 0;
+        font-size: 13px;
+        color: #c6e7ff;
+        opacity: 0.88;
+      }
+      .card-stats {
+  margin-bottom: 20px;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(0,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.25);
+  box-shadow: 0 0 15px rgba(0,255,255,0.25);
+}
+
+.eye-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #00f0ff;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 0 6px #00f0ff;
+}
+
+.views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #00f0ff;
+}
+
+.rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.stars span {
+  cursor: pointer;
+  font-size: 16px;
+  color: rgba(0,255,255,0.3);
+  transition: 0.2s;
+}
+
+.stars span.active,
+.stars span:hover {
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+#ratingValue {
+  color: #00f0ff;
+  font-weight: bold;
+}
+.card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: #cfffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      line-height: 1.1;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.1);
+      text-align: center;
+    }
+
+    .card-btn:hover,
+    .card-btn:focus-visible,
+    .card-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.6);
+      background: rgba(0, 240, 255, 0.18);
+      border-color: rgba(0, 240, 255, 0.95);
+      color: #ffffff;
+    }
+
+    .card-read-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-read-btn:hover,
+    .card-read-btn:focus-visible,
+    .card-read-btn:active {
+      background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+
+    .card-save-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-save-btn:hover,
+    .card-save-btn:focus-visible,
+    .card-save-btn:active {
+     background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+    .eye-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #00f0ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px #00f0ff);
+}
+      @media (min-width: 1025px) {
+        .grid {
+          grid-template-columns: repeat(3, 200px);
+          justify-content: center;
+          gap: 80px;
+          padding: 20px;
+        }
+
+        .card {
+          width: 200px;
+          border: 1px solid #00f0ff;
+          border-radius: 12px;
+          box-shadow: 0 0 12px #00f0ff;
+        }
+
+        .card img {
+          width: 200px;
+          height: 289px;
+          object-fit: auto;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+      .body{
+        overflow-x: hidden;
+      }
+ nav {
+    margin: 10px 0px;   /* 0 မလုပ်ဘူး → balance */
+    padding: 10px 6px;
+    width: 100%;/* 🔥 အရေးကြီး */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+  nav ul {
+    flex-wrap: nowrap;        /* တန်းတန်း */
+    justify-content: space-between; /* အကျယ်ပြည့်ညီညီ */
+    gap: 6px;
+  }
+
+  nav li {
+    flex: 1; /* item တွေ အကျယ်ညီ */
+  }
+
+  nav a {
+    width: 100%;
+    padding: 8px 4px;  /* သေးသွား */
+    font-size: 11px;   /* စာသေး */
+    letter-spacing: 0.5px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr)); /* 🔥 ဒီလိုပဲထား */
+    padding: 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+      
+      .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 30px auto 40px;
+      max-width: 720px;
+      padding: 0 20px;
+    }
+
+    .page-item {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 46px;
+      height: 46px;
+      background: rgba(9, 53, 120, 0.25);
+      border: 1px solid rgba(71, 159, 255, 0.45);
+      color: #cce7ff;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+
+    .page-item:hover {
+      background: rgba(13, 89, 191, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .page-item.active {
+      background: #0d71ff;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(13, 113, 255, 0.35);
+      border-color: transparent;
+    }
+
+    .page-item.arrow {
+      width: auto;
+      padding: 0 16px;
+    }
+
+    .page-item.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+ .home-top {
+    max-width: 1200px;   /* grid နဲ့တူ */
+    margin: 10px auto;   /* center align */
+    padding: 0 20px;     /* grid padding တူ */
+  }
+
+.home-text {
+  color: #00f0ff;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  transition: 0.25s;
+}
+
+.home-text:hover {
+  opacity: 1;
+  text-shadow: 0 0 8px #00f0ff;
+}
+.rating-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+
+  background: rgba(0, 255, 255, 0.12);
+  border: 1px solid #00f0ff;
+  color: #00f0ff;
+
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px #00f0ff;
+
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+
+  width: fit-content;
+  max-width: 85%;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.rating-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+      * {
+        box-sizing: border-box;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          margin: 10px 12px;
+          width: auto;
+        }
+
+        nav ul {
+          justify-content: flex-start;
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          touch-action: pan-x;
+          scrollbar-width: thin;
+          scrollbar-color: #00f0ff rgba(0, 240, 255, 0.14);
+          padding-bottom: 6px;
+        }
+
+        nav ul::-webkit-scrollbar {
+          height: 4px;
+        }
+
+        nav ul::-webkit-scrollbar-track {
+          background: rgba(0, 240, 255, 0.14);
+          border-radius: 999px;
+        }
+
+        nav ul::-webkit-scrollbar-thumb {
+          background: #00f0ff;
+          border-radius: 999px;
+          box-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+        }
+
+        nav li {
+          flex: 0 0 auto;
+        }
+
+        nav a {
+          width: auto;
+          padding: 8px 12px;
+        }
+
+        .grid,
+        .home-top,
+        .pagination {
+          width: 100%;
+          max-width: 100%;
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+          width: min(100%, 100vw);
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          align-items: stretch;
+          padding-left: 6px;
+          padding-right: 6px;
+        }
+
+        nav ul {
+          display: flex;
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          gap: 6px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          overscroll-behavior-x: contain;
+          -webkit-overflow-scrolling: touch;
+          touch-action: pan-x;
+          padding: 0 0 6px;
+        }
+
+        nav li,
+        nav a {
+          flex: 0 0 auto;
+        }
+
+        main,
+        .grid,
+        .card,
+        .card img {
+          max-width: 100%;
+        }
+
+        .card {
+          width: 100%;
+        }
+
+        .card img {
+          height: auto;
+          object-fit: contain;
+        }
+      }
+
+    </style>
+</head>
+<body>
+  <header class="page-header">
+    <!-- Home button အပေါ်မှာ ထည့် -->
+   <div class="home-top">
+      <a href="manhwa.html" class="home-text">« Home</a>
+    </div>
+  </header>
+    <nav>
+      <ul>
+        <li><a href="page1.html">Latest</a></li>
+        <li><a href="Rating.html" class="active">Rating</a></li>
+        <li><a href="Trending.html">Trending</a></li>
+        <li><a href="MostViews.html">Most Views</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="grid">
+      <div class="card" data-id="friends">
+  <a href="page9.html" class="card-link">
+    <img src="images/1.jpg" alt="Friends">
+    <div class="card-content">
+      <h3>Friends</h3>
+    </div>
+  </a>
+
+  <div class="card-stats">
+    <div class="views">
+      <svg class="eye-icon" viewBox="0 0 24 24">
+        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="viewCount">0</span>
+    </div>
+
+    <div class="rating">
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <span class="ratingValue">0.0</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+  </div>
+</div>
+
+    <div class="card" data-id="duty">
+  <a href="page10.html" class="card-link">
+    <img src="images/2.jpg" alt="duty">
+    <div class="card-content">
+      <h3>Duty</h3>
+    </div>
+  </a>
+
+  <div class="card-stats">
+    <div class="views">
+      <svg class="eye-icon" viewBox="0 0 24 24">
+        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="viewCount">0</span>
+    </div>
+
+    <div class="rating">
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <span class="ratingValue">0.0</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+  </div>
+</div>
+      </section>
+     <div class="pagination">
+  <a id="pagePrev" class="page-item arrow" href="#">«</a>
+  <a class="page-item" href="Rating.html">1</a>
+  <a class="page-item active" href="page56.html">2</a>
+  <a class="page-item" href="page57.html">3</a>
+  <a id="pageNext" class="page-item arrow" href="#">»</a>
+</div>
+</section>
+
+<div id="ratingToast" class="rating-toast">
+   သင့်rating အရင်တစ်ခါက ပေးပြီးပါပြီ
+</div>
+
+  </main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { 
+  getFirestore, doc, getDoc, setDoc, increment, waitForPendingWrites
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// ================= FIREBASE =================
+const firebaseConfig = {
+  apiKey: "AIzaSyCpDj-kBcY_TX49I6r2JdTUKTcgHupnOrU",
+  authDomain: "manhwa-5abb7.firebaseapp.com",
+  projectId: "manhwa-5abb7",
+  storageBucket: "manhwa-5abb7.firebasestorage.app",
+  messagingSenderId: "963765726191",
+  appId: "1:963765726191:web:9462bc225822184b9c241a"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const DEFAULT_STATS = {
+  views: 0,
+  ratingTotal: 0,
+  ratingCount: 0
+};
+const VIEW_QUEUE_KEY = "manhwa_pending_views";
+const CARD_CACHE_KEY = "manhwa_card_stats";
+let hasStatsError = false;
+
+function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function readJsonStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (err) {
+    console.warn(`Storage read error for ${key}:`, err);
+    return fallback;
+  }
+}
+
+function writeJsonStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    console.warn(`Storage write error for ${key}:`, err);
+  }
+}
+
+function getCardCache() {
+  return readJsonStorage(CARD_CACHE_KEY, {});
+}
+
+function getCachedCardStats(id) {
+  const cache = getCardCache();
+  return cache[id] || {};
+}
+
+function updateCachedCardStats(id, updates) {
+  const cache = getCardCache();
+  cache[id] = {
+    ...(cache[id] || {}),
+    ...updates
+  };
+  writeJsonStorage(CARD_CACHE_KEY, cache);
+  return cache[id];
+}
+
+function getPendingViews() {
+  return readJsonStorage(VIEW_QUEUE_KEY, {});
+}
+
+function setPendingViews(queue) {
+  writeJsonStorage(VIEW_QUEUE_KEY, queue);
+}
+
+function addPendingView(id) {
+  const queue = getPendingViews();
+  queue[id] = (queue[id] || 0) + 1;
+  setPendingViews(queue);
+}
+
+function removePendingView(id, count) {
+  const queue = getPendingViews();
+
+  if (!queue[id]) return;
+
+  queue[id] -= count;
+
+  if (queue[id] <= 0) {
+    delete queue[id];
+  }
+
+  setPendingViews(queue);
+}
+
+async function flushPendingViews() {
+  const entries = Object.entries(getPendingViews());
+
+  if (!entries.length) return;
+
+  for (const [pendingId, count] of entries) {
+    try {
+      await setDoc(doc(db, "manhwa", pendingId), {
+        views: increment(count)
+      }, { merge: true });
+
+      removePendingView(pendingId, count);
+    } catch (err) {
+      console.error("Pending view sync error:", err);
+    }
+  }
+
+  try {
+    await Promise.race([
+      waitForPendingWrites(db),
+      delay(1200)
+    ]);
+  } catch (err) {
+    console.error("Pending write wait error:", err);
+  }
+}
+
+// ================= PAGINATION =================
+function setPaginationArrows() {
+  const active = document.querySelector(".pagination .page-item.active");
+  const prev = document.getElementById("pagePrev");
+  const next = document.getElementById("pageNext");
+
+  if (!active || !prev || !next) return;
+
+  const pages = Array.from(
+    document.querySelectorAll(".pagination .page-item:not(.arrow)")
+  );
+
+  const index = pages.indexOf(active);
+
+  const prevPage = pages[index - 1];
+  const nextPage = pages[index + 1];
+
+  if (prevPage) {
+    prev.href = prevPage.href;
+    prev.classList.remove("disabled");
+  } else {
+    prev.href = "#";
+    prev.classList.add("disabled");
+  }
+
+  if (nextPage) {
+    next.href = nextPage.href;
+    next.classList.remove("disabled");
+  } else {
+    next.href = "#";
+    next.classList.add("disabled");
+  }
+}
+
+// ================= STAR UI =================
+function highlightStars(stars, avg) {
+  stars.forEach((s, i) => {
+    s.classList.toggle("active", i < Math.round(avg));
+  });
+}
+
+function getStatsStatusEl() {
+  let el = document.getElementById("statsStatus");
+
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "statsStatus";
+    el.style.position = "fixed";
+    el.style.left = "12px";
+    el.style.right = "12px";
+    el.style.bottom = "12px";
+    el.style.zIndex = "9999";
+    el.style.padding = "10px 12px";
+    el.style.borderRadius = "10px";
+    el.style.fontSize = "12px";
+    el.style.lineHeight = "1.4";
+    el.style.background = "rgba(120, 16, 16, 0.92)";
+    el.style.border = "1px solid rgba(255, 120, 120, 0.55)";
+    el.style.color = "#fff";
+    el.style.boxShadow = "0 0 16px rgba(0, 0, 0, 0.35)";
+    el.style.display = "none";
+    document.body.appendChild(el);
+  }
+
+  return el;
+}
+
+function showStatsStatus(message) {
+  hasStatsError = true;
+  const el = getStatsStatusEl();
+  el.textContent = message;
+  el.style.display = "block";
+}
+
+function clearStatsStatus() {
+  if (hasStatsError) return;
+
+  const el = document.getElementById("statsStatus");
+  if (el) {
+    el.style.display = "none";
+    el.textContent = "";
+  }
+}
+
+function getAverageRating(data) {
+  const total = Number(data.ratingTotal) || 0;
+  const count = Number(data.ratingCount) || 0;
+  return count > 0 ? total / count : 0;
+}
+
+async function getCardStats(ref) {
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, DEFAULT_STATS, { merge: true });
+    return { ...DEFAULT_STATS };
+  }
+
+  return { ...DEFAULT_STATS, ...snap.data() };
+}
+
+async function ensureStatsAuth() {
+  if (auth.currentUser) return auth.currentUser;
+
+  try {
+    const credential = await signInAnonymously(auth);
+    return credential.user;
+  } catch (err) {
+    console.warn("Anonymous auth skipped:", err);
+    return null;
+  }
+}
+
+// ================= LOAD CARD =================
+async function loadCard(card) {
+  const id = card.dataset.id;
+  if (!id) return;
+
+  const ref = doc(db, "manhwa", id);
+
+  const viewEl = card.querySelector(".viewCount");
+  const ratingEl = card.querySelector(".ratingValue");
+  const stars = card.querySelectorAll(".stars span");
+  const link = card.querySelector(".card-link");
+  const cachedData = getCachedCardStats(id);
+
+  if (viewEl && Number.isFinite(Number(cachedData.views))) {
+    viewEl.innerText = formatViews(Number(cachedData.views));
+    card.dataset.currentViews = String(Number(cachedData.views));
+  }
+
+  if (ratingEl && Number.isFinite(Number(cachedData.ratingAvg))) {
+    ratingEl.innerText = Number(cachedData.ratingAvg).toFixed(1);
+  }
+
+  try {
+    const data = await getCardStats(ref);
+    const avg = getAverageRating(data);
+    const views = Number(data.views) || 0;
+
+    if (viewEl) viewEl.innerText = formatViews(views);
+    if (ratingEl) ratingEl.innerText = avg.toFixed(1);
+
+    card.dataset.currentViews = String(views);
+    highlightStars(stars, avg);
+    updateCachedCardStats(id, {
+      views,
+      ratingAvg: avg
+    });
+  } catch (err) {
+    console.error("Card load failed for:", id, err);
+    showStatsStatus(`Card load failed for "${id}": ${err.code || err.message}`);
+  }
+
+  if (card.dataset.bound === "true") return;
+
+  // ⭐ RATING CLICK
+  stars.forEach(star => {
+    star.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+     const key = "rated_" + id;
+const alreadyRated = localStorage.getItem(key);
+
+if (alreadyRated) {
+  showRatingToast();
+  return;
+}
+
+      const value = Number(star.dataset.value);
+
+      try {
+        await setDoc(ref, {
+          ratingTotal: increment(value),
+          ratingCount: increment(1)
+        }, { merge: true });
+
+        localStorage.setItem(key, value);
+        await loadCard(card);
+      } catch (err) {
+        console.error("Rating update failed for:", id, err);
+        showStatsStatus(`Rating update failed for "${id}": ${err.code || err.message}`);
+      }
+    });
+  });
+
+  // 👁 VIEW CLICK
+  if (link) {
+    link.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      if (link.dataset.opening === "true") return;
+
+      link.dataset.opening = "true";
+
+      const currentViews = Number(card.dataset.currentViews) || Number(getCachedCardStats(id).views) || 0;
+      const nextViews = currentViews + 1;
+
+      card.dataset.currentViews = String(nextViews);
+      updateCachedCardStats(id, { views: nextViews });
+      if (viewEl) viewEl.innerText = formatViews(nextViews);
+
+      addPendingView(id);
+
+      try {
+        await setDoc(ref, {
+          views: increment(1)
+        }, { merge: true });
+
+        removePendingView(id, 1);
+
+        await Promise.race([
+          waitForPendingWrites(db),
+          delay(1200)
+        ]);
+      } catch (err) {
+        console.error("View update failed for:", id, err);
+        showStatsStatus(`View update failed for "${id}": ${err.code || err.message}`);
+      } finally {
+        window.location.href = link.href;
+      }
+    });
+  }
+
+  card.dataset.bound = "true";
+}
+
+// ================= INIT =================
+window.addEventListener("DOMContentLoaded", async () => {
+
+  await ensureStatsAuth();
+  await flushPendingViews();
+
+  // load cards
+  await Promise.all(
+    Array.from(document.querySelectorAll(".card")).map(loadCard)
+  );
+  clearStatsStatus();
+
+  // pagination init
+  setPaginationArrows();
+
+  // page click
+  document.querySelectorAll(".pagination .page-item:not(.arrow)")
+    .forEach(item => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        document.querySelector(".page-item.active")
+          ?.classList.remove("active");
+
+        item.classList.add("active");
+
+        setPaginationArrows();
+
+        window.location.href = item.href;
+      });
+    });
+
+  // next
+  document.getElementById("pageNext")?.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const pages = Array.from(
+      document.querySelectorAll(".pagination .page-item:not(.arrow)")
+    );
+
+    const active = document.querySelector(".page-item.active");
+    const i = pages.indexOf(active);
+
+    if (pages[i + 1]) {
+      window.location.href = pages[i + 1].href;
+    }
+  });
+
+  // prev
+  document.getElementById("pagePrev")?.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const pages = Array.from(
+      document.querySelectorAll(".pagination .page-item:not(.arrow)")
+    );
+
+    const active = document.querySelector(".page-item.active");
+    const i = pages.indexOf(active);
+
+    if (pages[i - 1]) {
+      window.location.href = pages[i - 1].href;
+    }
+  });
+
+});
+function formatViews(num) {
+  num = Number(num);
+
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + "M";
+  }
+
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1) + "K";
+  }
+
+  return num;
+}
+
+function showRatingToast() {
+  const toast = document.getElementById("ratingToast");
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+</script>
+</html>

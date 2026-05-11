@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Manhwa</title>
+    <style> 
+        html,
+      body {
+        margin: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: 'Orbitron', sans-serif;
+        background: radial-gradient(circle at top left, #0d0d0f, #1a1a2e);
+        color: #eee;
+        min-height: 100vh;
+      }
+
+      main {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+ 
+       .page-header {
+         max-width: 1200px;
+         margin: 0 auto;
+         padding: 0 20px 24px;
+       }
+ 
+       .page-title {
+         font-size: 32px;
+         letter-spacing: 1px;
+         margin: 0;
+         padding: 18px 22px;
+         background: rgba(0, 15, 30, 0.75);
+         border: 1px solid rgba(0, 255, 255, 0.18);
+         border-radius: 16px;
+         box-shadow: 0 0 28px rgba(0, 255, 255, 0.08);
+         text-transform: uppercase;
+       }
+      
+       .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(240px, 1fr));
+        gap: 24px;
+        width: min(100%, 1200px);
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .grid > * {
+        min-width: 0;
+      }
+
+      .card {
+  border: 1px solid #00f0ff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 12px #00f0ff;
+  width: 200px;
+
+  padding-bottom: 10px; /* ✅ ဒီဟာထည့် */
+}
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 0 10px 16px; /* ✅ bottom padding တိုး */
+  margin-top: 8px;      /* ✅ အပေါ်ကနေခွာ */
+}
+      .card-link {
+      display: block;
+      flex: 1 1 auto;
+    }
+    .card-content {
+      padding: 10px;
+    }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 255, 255, 0.28);
+        box-shadow: 0 18px 50px rgba(0, 255, 255, 0.14);
+      }
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+      .card-content h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: #4af3ff;
+      }
+
+      .card-content .meta {
+        margin: 0;
+        font-size: 13px;
+        color: #c6e7ff;
+        opacity: 0.88;
+      }
+      .card-stats {
+  margin-bottom: 20px;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(0,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.25);
+  box-shadow: 0 0 15px rgba(0,255,255,0.25);
+}
+
+.eye-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #00f0ff;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 0 6px #00f0ff;
+}
+
+.views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #00f0ff;
+}
+
+.rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.stars span {
+  cursor: pointer;
+  font-size: 16px;
+  color: rgba(0,255,255,0.3);
+  transition: 0.2s;
+}
+
+.stars span.active,
+.stars span:hover {
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+#ratingValue {
+  color: #00f0ff;
+  font-weight: bold;
+}
+.card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: #cfffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      line-height: 1.1;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.1);
+      text-align: center;
+    }
+
+    .card-btn:hover,
+    .card-btn:focus-visible,
+    .card-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.6);
+      background: rgba(0, 240, 255, 0.18);
+      border-color: rgba(0, 240, 255, 0.95);
+      color: #ffffff;
+    }
+
+    .card-read-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-read-btn:hover,
+    .card-read-btn:focus-visible,
+    .card-read-btn:active {
+      background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+
+    .card-save-btn {
+      background: rgba(8, 28, 42, 0.88);
+      color: #d6ffff;
+    }
+
+    .card-save-btn:hover,
+    .card-save-btn:focus-visible,
+    .card-save-btn:active {
+     background: linear-gradient(135deg, #58f8ff, #00e1ff);
+      color: #031018;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.72);
+    }
+    .eye-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #00f0ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px #00f0ff);
+}
+       @media (min-width: 1025px) {
+         .grid {
+           grid-template-columns: repeat(3, 200px);
+           justify-content: center;
+           gap: 80px;
+           padding: 20px;
+         }
+
+         .card {
+           width: 200px;
+           border: 1px solid #00f0ff;
+           border-radius: 12px;
+           box-shadow: 0 0 12px #00f0ff;
+         }
+
+         .card img {
+           width: 200px;
+           height: 289px;
+           object-fit: auto;
+         }
+       }
+
+       @media (max-width: 1024px) {
+         .grid {
+           grid-template-columns: repeat(2, minmax(220px, 1fr));
+         }
+       }
+ 
+       @media (max-width: 768px) {
+         .page-title {
+            font-size: 24px;
+          }
+ 
+          .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: min(100%, 100vw);
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 12px;
+          }
+        }
+        
+       .home-top {
+  max-width: 1200px;
+  margin: 10px auto;
+  padding: 0 20px;
+}
+
+.home-btn {
+  color: #00f0ff;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  transition: 0.25s;
+}
+
+.home-btn:hover {
+  opacity: 1;
+  text-shadow: 0 0 8px #00f0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .page-header,
+  .grid,
+  .home-top {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .page-header {
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+
+  .page-title {
+    margin-top: 12px;
+  }
+
+  main,
+  .grid,
+  .card,
+  .card img {
+    max-width: 100%;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .card img {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+       </style>
+ </head>
+ <body>
+  
+   <header class="page-header">
+    <!-- Home button အပေါ်မှာ ထည့် -->
+    <div class="home-top">
+      <a href="manhwa.html" class="home-btn">« Home</a>
+    </div>
+    <h1 class="page-title">Trending Manhwas</h1>
+  </header>
+ 
+  <main>
+      <section class="grid">
+      <div class="card" data-id="friends">
+  <a href="page9.html" class="card-link">
+    <img src="images/1.jpg" alt="Friends">
+    <div class="card-content">
+      <h3>Friends</h3>
+    </div>
+  </a>
+
+   <div class="card-stats">
+    <div class="views">
+      <svg class="eye-icon" viewBox="0 0 24 24">
+        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="viewCount">0</span>
+    </div>
+
+    <div class="rating">
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <span class="ratingValue">0.0</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၂</a>
+  </div>
+</div>
+
+    <div class="card" data-id="duty">
+  <a href="page10.html" class="card-link">
+    <img src="images/2.jpg" alt="duty">
+    <div class="card-content">
+      <h3>Duty</h3>
+    </div>
+  </a>
+
+   <div class="card-stats">
+    <div class="views">
+      <svg class="eye-icon" viewBox="0 0 24 24">
+        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="viewCount">0</span>
+    </div>
+
+    <div class="rating">
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <span class="ratingValue">0.0</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+  </div>
+</div>
+
+<div class="card" data-id="watch">
+  <a href="page10.html" class="card-link">
+    <img src="images/3.jpg" alt="Watch">
+    <div class="card-content">
+      <h3>Watch</h3>
+    </div>
+  </a>
+
+   <div class="card-stats">
+    <div class="views">
+      <svg class="eye-icon" viewBox="0 0 24 24">
+        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="viewCount">0</span>
+    </div>
+
+    <div class="rating">
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <span class="ratingValue">0.0</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-၁</a>
+    <a href="episodes/ep1.html" class="card-btn card-read-btn">အပိုင်း-</a>
+  </div>
+</div>
+
+  </section>
+  </main>
+    <!-- Firebase SDK -->
+<script type="module">
+  // =======================
+  // 🔥 FIREBASE IMPORTS
+  // =======================
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  import { 
+    getFirestore, doc, getDoc, updateDoc, increment 
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // =======================
+  // 🔥 CONFIG
+  // =======================
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpDj-kBcY_TX49I6r2JdTUKTcgHupnOrU",
+    authDomain: "manhwa-5abb7.firebaseapp.com",
+    projectId: "manhwa-5abb7",
+    storageBucket: "manhwa-5abb7.appspot.com",
+    messagingSenderId: "963765726191",
+    appId: "1:963765726191:web:9462bc225822184b9c241a"
+  };
+
+  // =======================
+  // 🔥 INIT
+  // =======================
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // =======================
+  // ⭐ STAR UI
+  // =======================
+  function highlightStars(stars, avg) {
+    stars.forEach((star, i) => {
+      star.classList.toggle("active", i < Math.round(avg));
+    });
+  }
+
+  // =======================
+  // 🔄 LOAD SINGLE CARD
+  // =======================
+  async function loadCard(card, id) {
+    const docRef = doc(db, "manhwa", id);
+    const snap = await getDoc(docRef);
+
+    if (!snap.exists()) return;
+
+    const data = snap.data();
+
+    const viewEl = card.querySelector(".viewCount");
+    const ratingEl = card.querySelector(".ratingValue");
+    const stars = card.querySelectorAll(".stars span");
+
+    // 👁 views
+    if (viewEl) viewEl.innerText = data.views || 0;
+
+    // ⭐ rating (SAFE FIX)
+    let avg = 0;
+    if (data.ratingCount && data.ratingCount > 0) {
+      avg = data.ratingTotal / data.ratingCount;
+    }
+
+    if (ratingEl) ratingEl.innerText = avg.toFixed(1);
+
+    highlightStars(stars, avg);
+  }
+
+  // =======================
+  // 🔥 LOAD ALL CARDS
+  // =======================
+  document.querySelectorAll(".card").forEach((card) => {
+    const id = card.dataset.id;
+    const docRef = doc(db, "manhwa", id);
+
+    // 🔄 Initial load
+    loadCard(card, id);
+
+    const stars = card.querySelectorAll(".stars span");
+
+    // =======================
+    // ⭐ RATING CLICK
+    // =======================
+    stars.forEach(star => {
+      star.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const alreadyRated = localStorage.getItem("rated_" + id);
+        if (alreadyRated) {
+          alert("Already rated!");
+          return;
+        }
+
+        const value = Number(star.dataset.value);
+
+        try {
+          await updateDoc(docRef, {
+            ratingTotal: increment(value),
+            ratingCount: increment(1)
+          });
+
+          localStorage.setItem("rated_" + id, value);
+
+          await loadCard(card, id); // ✅ reload after rating
+
+        } catch (err) {
+          console.error("Rating error:", err);
+        }
+      });
+    });
+
+    // =======================
+    // 👁 VIEW COUNT
+    // =======================
+    const link = card.querySelector(".card-link");
+
+    if (link) {
+      link.addEventListener("click", async (e) => {
+        e.preventDefault();
+
+        try {
+          await updateDoc(docRef, {
+            views: increment(1)
+          });
+        } catch (err) {
+          console.error("View error:", err);
+        }
+
+        window.location.href = link.href;
+      });
+    }
+  });
+  </script>
+  </html>

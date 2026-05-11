@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Combined Website</title>
+  <style>
+  body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at top left, #0d0d0f, #141a2f);
+  color: #eee;
+  line-height: 1.6;
+  min-height: 100vh;          /* viewport အပြည့် */
+  display: flex;
+  flex-direction: column;     /* header → comic → buttons */
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  color: #00f0ff;
+  text-shadow: 0 0 8px #00f0ff;
+}
+
+.comic-strip {
+  max-width: 800px;
+  margin: 20px auto;
+  background: rgba(20, 28, 44, 0.85);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 0 12px rgba(0,255,255,0.15);
+  flex: 1;                    /* comic-strip ကို အလယ်မှာ အကျယ်ယူ */
+}
+
+.button-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;           /* အောက်ဆုံးကို တင် */
+}
+
+
+
+    .comic-strip img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,255,255,0.25);
+      object-fit: contain;
+    }
+
+    
+
+
+    .cyber-btn {
+      flex: 1;                   /* equal width for both */
+      max-width: 300px;          /* prevent too wide */
+      height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      background: rgba(0,255,255,0.1);
+      color: #00f0ff;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid #00f0ff;
+      text-shadow: 0 0 6px #00f0ff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+
+    .cyber-btn:hover {
+      background: #00f0ff;
+      color: #0d0d0f;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+
+    /* Diamond icon inside button */
+    .diamond-icon {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: transparent;
+      border: 2px solid #00f0ff;
+      transform: rotate(45deg);
+      margin-left: 10px;
+      border-radius: 4px;
+      box-shadow: 0 0 12px #00f0ff, inset 0 0 6px #00f0ff;
+    }
+
+    .neon-arrow {
+      transform: rotate(-45deg);
+    }
+
+    .neon-arrow path {
+      fill: #00f0ff;
+      filter: drop-shadow(0 0 6px #00f0ff);
+      transition: filter 0.3s ease;
+    }
+
+    .cyber-btn:hover .neon-arrow path {
+      filter: drop-shadow(0 0 12px #00f0ff);
+    }
+    header {
+  display: flex;
+  justify-content: space-between; /* left = back, center = title */
+  align-items: center;
+  padding: 20px;
+  color: #00f0ff;
+  text-shadow: 0 0 8px #00f0ff;
+}
+
+.back-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(0,255,255,0.1);
+  color: #00f0ff;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 2px solid #00f0ff;
+  text-shadow: 0 0 6px #00f0ff;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: #00f0ff;
+  color: #0d0d0f;
+  box-shadow: 0 0 12px #00f0ff;
+}
+
+.page-title {
+  flex: 1;                  /* center alignment */
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+
+
+
+    /* Mobile friendly */
+   /* Mobile friendly */
+@media (max-width: 768px) {
+  .button-section {
+    flex-direction: row;   /* mobile မှာ vertical stack */
+    width: 100%;
+    padding: 10px;
+  }
+  .cyber-btn {
+    width: 100%;              /* full width buttons */
+    max-width: none;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <header>
+   <a href="../page9.html" class="back-btn">← Back</a>
+</header>
+  </header>
+  <p><div class="page-title">Queen Bee(အပိုင်း-၁)</div></p>
+
+ <section class="comic-strip">
+  <img src="1.png" alt="Comic Strip">
+</section>
+
+
+  <section class="button-section">
+    <a href="chapter1.html" class="cyber-btn">
+ 
+  Chapter1
+  <span class="diamond-icon">
+    <!-- Up arrow -->
+    <svg class="neon-arrow" width="14" height="14" viewBox="0 0 24 24">
+      <path d="M12 4 L6 12 H18 Z" />
+    </svg>
+    <!-- Down arrow -->
+    <svg class="neon-arrow" width="14" height="14" viewBox="0 0 24 24">
+      <path d="M12 20 L6 12 H18 Z" />
+    </svg>
+  </span>
+</a>
+
+   <a href="back.html" class="cyber-btn">
+ 
+  နောက်အပိုင်းသို့ →
+</a>
+
+</body>
+</html>
